@@ -12,9 +12,7 @@ class SimpleTokenizer:
         """
         Builds the vocabulary in place.
         """
-        special_token_mapping = {
-            "unknown"
-        }
+
         special_tokens = {self.pad_token: 0,
                           self.unk_token: 1,
                           self.bos_token: 2,
@@ -31,9 +29,9 @@ class SimpleTokenizer:
             self.word_to_id[token] = id
             self.id_to_word[id] = token
 
-        self.vocab_size = len(words) + 4
-
         num_special_tokens = len(special_tokens)
+        self.vocab_size = len(words) + num_special_tokens
+
         for i in range(len(words)):
             id = num_special_tokens + i
             self.word_to_id[words[i]] = id
