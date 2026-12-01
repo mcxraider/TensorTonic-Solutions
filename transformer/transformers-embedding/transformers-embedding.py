@@ -6,6 +6,7 @@ def create_embedding_layer(vocab_size: int, d_model: int) -> nn.Embedding:
     """
     Returns an embedding layer with the requested dimensions.
     """
+    # creating the embeding matrix with row and cols
     embedding_matrix = nn.Embedding(
         num_embeddings=vocab_size,
         embedding_dim=d_model
@@ -17,14 +18,14 @@ def embed_tokens(embedding: nn.Embedding, tokens: torch.Tensor, d_model: int) ->
     """
     Returns scaled token embeddings.
     """
-    # matrix map token to embedding vector, do the lookup
+    # matrix map token to embedding vector, do the lookup with embedding()
     token_embeddings = embedding(tokens)
     
-    # matrix normalise embedding 
+    # matrix normalise embedding by the scale
     scale = math.sqrt(d_model)
     token_embeddings = token_embeddings * scale
     
-    token_embeddings.to(torch.float32) # ensure that to float32
-    return token_embeddings
+    # return with ensuring that to float32
+    return token_embeddings.to(torch.float32)
     
     
