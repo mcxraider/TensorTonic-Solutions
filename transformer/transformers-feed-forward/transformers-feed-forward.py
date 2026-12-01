@@ -9,5 +9,8 @@ def feed_forward(x: torch.Tensor,
                  b2: torch.Tensor) -> torch.Tensor:
     """
     Returns the position-wise feed-forward output with the shape and dtype of x.
+    
     """
-    return F.relu(x@W1 + b1) @ W2 + b2
+    h = F.linear(x, W1.T, b1) # does x@W.T + b1 internally, fused matrix multiplication + bias
+    h = F.relu(h, inplace = True)  # avoids allocating another tensor
+    return F.linear(h, W2.T, b2)
